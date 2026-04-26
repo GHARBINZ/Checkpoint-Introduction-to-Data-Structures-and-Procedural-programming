@@ -1,0 +1,112 @@
+
+PROBLEM 1: Sum of Distinct Elements from Two Sets
+
+Algorithm SumOfDistinctElements(set1[1..n], set2[1..m])
+
+Declare
+    sum : Integer ← 0
+    i, j : Integer
+    found : Boolean
+    distinctSum : Integer ← 0
+
+Begin
+    For i ← 1 to n Do
+        found ← FALSE
+        For j ← 1 to m Do
+            If set1[i] = set2[j] Then
+                found ← TRUE
+            EndIf
+        EndFor
+        If NOT found Then
+            distinctSum ← distinctSum + set1[i]
+        EndIf
+    EndFor
+    
+    For i ← 1 to m Do
+        found ← FALSE
+        For j ← 1 to n Do
+            If set2[i] = set1[j] Then
+                found ← TRUE
+            EndIf
+        EndFor
+        If NOT found Then
+            distinctSum ← distinctSum + set2[i]
+        EndIf
+    EndFor
+    
+    Return distinctSum
+End
+
+
+
+PROBLEM 2: Dot Product and Orthogonal Vectors
+
+
+Procedure dot_product(ByVal v1[1..n], ByVal v2[1..n], ByRef ps)
+
+Declare
+    i : Integer
+    product : Integer ← 0
+
+Begin
+    For i ← 1 to n Do
+        product ← product + (v1[i] * v2[i])
+    EndFor
+    ps ← product
+End
+
+
+Algorithm CheckOrthogonalVectors(numPairs, vectors[1..numPairs][1..2][1..n])
+
+Declare
+    i, j : Integer
+    dotProduct : Integer
+    isOrthogonal : Boolean
+
+Begin
+    For i ← 1 to numPairs Do
+        Call dot_product(vectors[i][1], vectors[i][2], dotProduct)
+        
+        If dotProduct = 0 Then
+            isOrthogonal ← TRUE
+            Write "Vectors ", i, " are ORTHOGONAL"
+        Else
+            isOrthogonal ← FALSE
+            Write "Vectors ", i, " are NOT orthogonal (dot product = ", dotProduct, ")"
+        EndIf
+    EndFor
+End
+
+
+Function dot_product_func(v1[1..n], v2[1..n]) Return Integer
+
+Declare
+    i : Integer
+    product : Integer ← 0
+
+Begin
+    For i ← 1 to n Do
+        product ← product + (v1[i] * v2[i])
+    EndFor
+    Return product
+End
+
+
+Algorithm CheckOrthogonalVectorsFunc(numPairs, vectors[1..numPairs][1..2][1..n])
+
+Declare
+    i : Integer
+    dotProduct : Integer
+
+Begin
+    For i ← 1 to numPairs Do
+        dotProduct ← dot_product_func(vectors[i][1], vectors[i][2])
+        
+        If dotProduct = 0 Then
+            Write "Vectors ", i, " are ORTHOGONAL"
+        Else
+            Write "Vectors ", i, " are NOT orthogonal (dot product = ", dotProduct, ")"
+        EndIf
+    EndFor
+End
+
